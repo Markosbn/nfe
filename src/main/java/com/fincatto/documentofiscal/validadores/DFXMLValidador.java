@@ -15,7 +15,7 @@ public final class DFXMLValidador {
 
     private static final String PACOTE_NFE310 = "schemas/PL_008i2";
     private static final String PACOTE_NFE400 = "schemas/PL_010g_v1.03";
-    private static final String PACOTE_MDFE300 = "schemas/PL_MDFe_300b_NT012025_1.03";
+    private static final String PACOTE_MDFE300 = "schemas/PL_MDFe_300b_NT012025_1.05";
     private static final String PACOTE_CTE300 = "schemas/PL_CTe_300a_NT2022.001";
     private static final String PACOTE_CTE400 = "schemas/PL_CTe_400_NT2026.004_RTC_1.00";
     private static final String PACOTE_NFE_DIST_DFE = "schemas/PL_NFeDistDFe_102";
@@ -100,7 +100,10 @@ public final class DFXMLValidador {
     /**
      * Valida MDFe.
      * <br>
-     * Schema PL_MDFe_300b_NT012025_1.03: adota CNPJ alfanumerico (NT 2026.004) no tipo TCnpj e
+     * Schema PL_MDFe_300b_NT012025_1.05. Em relacao ao 1.03: o CNPJ do contratante em infPag (rodoviario)
+     * passa de TCnpjOpc para TCnpj (nao aceita vazio) e TProcEmi aceita 4 (Provedor de Assinatura e Autorizacao).
+     * <br>
+     * Desde o PL_MDFe_300b_NT012025_1.03: adota CNPJ alfanumerico (NT 2026.004) no tipo TCnpj e
      * chave de acesso alfanumerica no tipo TChMDFe/TChCTe/TChNFe. Comparado ao pacote anterior
      * (PL_MDFe_300b_NT022024), as demais diferencas sao apenas relaxamentos de schema (campos que
      * passam a ser opcionais, novos valores de enumeracao, aumento de maxLength) - nenhum XML
@@ -126,6 +129,14 @@ public final class DFXMLValidador {
 
     public static boolean validaMDFeProcessado(final String xml) throws Exception {
         return DFXMLValidador.validaMDF(xml, "procMDFe_v3.00.xsd");
+    }
+
+    /**
+     * Valida o grupo rodo (modal rodoviario) do MDF-e. O infModal do mdfe_v3.00.xsd e xs:any com processContents="skip",
+     * entao {@link #validaMDFe(String)} nao valida o modal; a SEFAZ valida (MOC, regra F07, rejeicao 580).
+     */
+    public static boolean validaModalRodoviarioMDFe(final String xml) throws Exception {
+        return DFXMLValidador.validaMDF(xml, "mdfeModalRodoviario_v3.00.xsd");
     }
 
     public static boolean validaEventoMDFe(final String xml) throws Exception {
