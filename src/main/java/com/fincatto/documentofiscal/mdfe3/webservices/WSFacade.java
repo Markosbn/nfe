@@ -56,6 +56,7 @@ public class WSFacade implements Closeable {
     private volatile WSIncluirDFe wsIncluirDFe;
     private volatile WSPagamentoTransporte wsPagamentoTransporte;
     private volatile WSConfirmacaoServico wsConfirmacaoServico;
+    private volatile WSAlteracaoPagamento wsAlteracaoPagamento;
     private volatile WSDistribuicaoMDFe wsDistribuicaoMDFe;
 
 //	private final WSRecepcaoLoteRetorno wsRecepcaoLoteRetorno;
@@ -426,6 +427,32 @@ public class WSFacade implements Closeable {
     /** Envia o evento 110117 já assinado. */
     public MDFeRetorno confirmaServicoTransporteAssinado(final String chaveAcesso, final String eventoAssinadoXml) throws Exception {
         return this.wsConfirmacaoServico().confirmaAssinado(chaveAcesso, eventoAssinadoXml);
+    }
+
+    /**
+     * Evento 110118: alteração do pagamento do serviço de transporte pelo emitente (MOC 3.00b, 6.7).
+     *
+     * @param chaveAcesso chave de acesso do MDF-e
+     * @param nProt número do protocolo de autorização do MDF-e
+     * @param pagamentos informações do pagamento (ao menos uma)
+     * @param sequencia número sequencial do evento, de 1 a 99
+     * @return retorno do evento
+     * @throws Exception caso não consiga gerar o xml ou problema de conexão com a sefaz
+     */
+    public MDFeRetorno alteraPagamentoTransporte(final String chaveAcesso, final String nProt, final List<MDFInfoModalRodoviarioInfPag> pagamentos, final int sequencia) throws Exception {
+        return this.wsAlteracaoPagamento().altera(chaveAcesso, nProt, pagamentos, sequencia);
+    }
+
+    /** Envia o evento 110118 já assinado. */
+    public MDFeRetorno alteraPagamentoTransporteAssinado(final String chaveAcesso, final String eventoAssinadoXml) throws Exception {
+        return this.wsAlteracaoPagamento().alteraAssinado(chaveAcesso, eventoAssinadoXml);
+    }
+
+    private WSAlteracaoPagamento wsAlteracaoPagamento() {
+        if (this.wsAlteracaoPagamento == null) {
+            this.wsAlteracaoPagamento = new WSAlteracaoPagamento(this.config, this.httpClient);
+        }
+        return this.wsAlteracaoPagamento;
     }
 
     private WSConfirmacaoServico wsConfirmacaoServico() {

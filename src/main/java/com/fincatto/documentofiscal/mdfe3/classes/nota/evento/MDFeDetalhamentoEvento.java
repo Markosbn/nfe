@@ -42,6 +42,9 @@ public class MDFeDetalhamentoEvento extends DFBase {
     @Element(name = "evConfirmaServMDFe", required = false)
     private MDFeEnviaEventoConfirmacaoServico enviaEventoConfirmacaoServico;
 
+    @Element(name = "evAlteracaoPagtoServMDFe", required = false)
+    private MDFeEnviaEventoAlteracaoPagamento enviaEventoAlteracaoPagamento;
+
     public String getVersaoEvento() {
         return this.versaoEvento;
     }
@@ -112,5 +115,13 @@ public class MDFeDetalhamentoEvento extends DFBase {
 
     public void setEnviaEventoConfirmacaoServico(final MDFeEnviaEventoConfirmacaoServico enviaEventoConfirmacaoServico) {
         this.enviaEventoConfirmacaoServico = enviaEventoConfirmacaoServico;
+    }
+
+    public MDFeEnviaEventoAlteracaoPagamento getEnviaEventoAlteracaoPagamento() {
+        return this.enviaEventoAlteracaoPagamento;
+    }
+
+    public void setEnviaEventoAlteracaoPagamento(final MDFeEnviaEventoAlteracaoPagamento enviaEventoAlteracaoPagamento) {
+        this.enviaEventoAlteracaoPagamento = enviaEventoAlteracaoPagamento;
     }
 }
