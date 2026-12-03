@@ -4,6 +4,7 @@ import com.fincatto.documentofiscal.validadores.DFStringValidador;
 import org.simpleframework.xml.Element;
 import org.simpleframework.xml.ElementList;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -40,6 +41,50 @@ public class MDFInfoInformacoesCTe {
      */
     @ElementList(entry = "peri", inline = true, required = false)
     private List<MDFInfoPerigosos> perigosos;
+
+    /** Entrega parcial (MOC 3.00b). */
+    @Element(name = "infEntregaParcial", required = false)
+    private MDFInfoInformacoesCTeEntregaParcial entregaParcial;
+
+    /** Indicador de prestação parcial: 1 quando há NF-e entregues do CT-e (infNFePrestParcial). */
+    @Element(name = "indPrestacaoParcial", required = false)
+    private String indicadorPrestacaoParcial;
+
+    @ElementList(entry = "infNFePrestParcial", inline = true, required = false)
+    private List<MDFInfoInformacoesCTeNFePrestacaoParcial> nfesPrestacaoParcial;
+
+    public MDFInfoInformacoesCTeEntregaParcial getEntregaParcial() {
+        return this.entregaParcial;
+    }
+
+    public void setEntregaParcial(final MDFInfoInformacoesCTeEntregaParcial entregaParcial) {
+        this.entregaParcial = entregaParcial;
+    }
+
+    /** Chaves das NF-e entregues do CT-e na prestação parcial; vazio ou null retira o grupo e o indicador. */
+    public List<String> getChavesNFePrestacaoParcial() {
+        final List<String> chaves = new ArrayList<>();
+        if (this.nfesPrestacaoParcial != null) {
+            for (final MDFInfoInformacoesCTeNFePrestacaoParcial nfe : this.nfesPrestacaoParcial) {
+                chaves.add(nfe.getChaveNFe());
+            }
+        }
+        return chaves;
+    }
+
+    public void setChavesNFePrestacaoParcial(final List<String> chaves) {
+        if (chaves == null || chaves.isEmpty()) {
+            this.indicadorPrestacaoParcial = null;
+            this.nfesPrestacaoParcial = null;
+            return;
+        }
+        final List<MDFInfoInformacoesCTeNFePrestacaoParcial> nfes = new ArrayList<>();
+        for (final String chave : chaves) {
+            nfes.add(new MDFInfoInformacoesCTeNFePrestacaoParcial(chave));
+        }
+        this.indicadorPrestacaoParcial = "1";
+        this.nfesPrestacaoParcial = nfes;
+    }
 
     public String getChaveCTe() {
         return chaveCTe;

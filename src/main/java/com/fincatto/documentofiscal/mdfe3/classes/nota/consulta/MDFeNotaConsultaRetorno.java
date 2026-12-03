@@ -38,6 +38,14 @@ public class MDFeNotaConsultaRetorno extends DFBase {
     @ElementList(entry = "procEventoMDFe", inline = true, required = false)
     private List<MDFeProtocoloEvento> protocoloEvento;
 
+    @Element(name = "procInfraSA", required = false)
+    private MDFeNotaConsultaRetornoInfraSA infraSA;
+
+    /** NT 2023.002: protocolo do DT-e da InfraSA, quando houver. */
+    public MDFeNotaConsultaRetornoInfraSA getInfraSA() {
+        return this.infraSA;
+    }
+
     public String getVersao() {
         return this.versao;
     }

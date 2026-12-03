@@ -19,6 +19,14 @@ public class MDFProtocolo extends DFBase {
     @Element(name = "infProt")
     private MDFProtocoloInfo protocoloInfo;
 
+    @Element(name = "infFisco", required = false)
+    private MDFeInfoFisco infoFisco;
+
+    /** Mensagem do fisco, quando houver. */
+    public MDFeInfoFisco getInfoFisco() {
+        return this.infoFisco;
+    }
+
     @Element(name = "Signature", required = false)
     private NFSignature assinatura;
 
