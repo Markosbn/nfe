@@ -35,7 +35,8 @@ public class MDFInfoModalRodoviarioVeiculoReboque extends DFBase {
     @Element(name = "tpCar")
     protected MDFTipoCarroceria tipoCarroceria;
 
-    @Element(name = "UF")
+    /** Opcional desde a NT 2021.001 (placas do Mercosul). */
+    @Element(name = "UF", required = false)
     protected String unidadeFederativa;
 
     @Element(name = "prop", required = false)
