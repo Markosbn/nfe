@@ -42,6 +42,21 @@ public class MDFeEnviaEventoEncerramento extends DFBase {
     @Element(name = "cMun")
     private String codigoMunicipio;
 
+    /**
+     * NT 2024.001: valor 1 quando o MDF-e for encerrado pelo transportador terceiro, diferente do emitente.
+     */
+    @Element(name = "indEncPorTerceiro", required = false)
+    private String indicadorEncerramentoTerceiro;
+
+    public Boolean getIndicadorEncerramentoTerceiro() {
+        return "1".equals(this.indicadorEncerramentoTerceiro);
+    }
+
+    /** true informa indEncPorTerceiro=1; null ou false não informa o elemento. */
+    public void setIndicadorEncerramentoTerceiro(final Boolean encerramentoPorTerceiro) {
+        this.indicadorEncerramentoTerceiro = Boolean.TRUE.equals(encerramentoPorTerceiro) ? "1" : null;
+    }
+
     public void setProtocoloAutorizacao(final String protocoloAutorizacao) {
         DFStringValidador.exatamente15N(protocoloAutorizacao, "Protocolo de Autorizacao");
         this.protocoloAutorizacao = protocoloAutorizacao;

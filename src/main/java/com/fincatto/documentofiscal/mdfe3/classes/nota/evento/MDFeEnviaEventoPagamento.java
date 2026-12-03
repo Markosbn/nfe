@@ -35,8 +35,10 @@ public class MDFeEnviaEventoPagamento extends DFBase {
     protected List<MDFInfoModalRodoviarioInfPag> infPag;
 
     public void setDescricaoEvento(final String descricaoEvento) {
-        final String defaultValue = "Pagamento Operação MDF-e";
-        DFStringValidador.equals(defaultValue, descricaoEvento);
+        // o XSD aceita a descrição com e sem acento
+        if (!"Pagamento Opera\u00e7\u00e3o MDF-e".equals(descricaoEvento) && !"Pagamento Operacao MDF-e".equals(descricaoEvento)) {
+            DFStringValidador.equals("Pagamento Opera\u00e7\u00e3o MDF-e", descricaoEvento);
+        }
         this.descricaoEvento = descricaoEvento;
     }
 

@@ -2,9 +2,12 @@ package com.fincatto.documentofiscal.mdfe3.classes.nota.evento;
 
 import org.simpleframework.xml.Attribute;
 import org.simpleframework.xml.Element;
+import org.simpleframework.xml.Root;
 
 import com.fincatto.documentofiscal.DFBase;
 
+/** Retorno do evento (retEventoMDFe). */
+@Root(name = "retEventoMDFe")
 public class MDFeRetorno extends DFBase {
     private static final long serialVersionUID = -3320099037774115533L;
 
