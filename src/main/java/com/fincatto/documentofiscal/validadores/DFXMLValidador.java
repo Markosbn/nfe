@@ -147,6 +147,10 @@ public final class DFXMLValidador {
         return DFXMLValidador.validaMDF(xml, "evEncMDFe_v3.00.xsd");
     }
 
+    public static boolean validaEventoConfirmacaoServicoMDFe(final String xml) throws Exception {
+        return DFXMLValidador.validaMDF(xml, "evConfirmaServMDFe_v3.00.xsd");
+    }
+
     public static boolean validaEventoPagamentoOperacaoMDFe(final String xml) throws Exception {
         return DFXMLValidador.validaMDF(xml, "evPagtoOperMDFe_v3.00.xsd");
     }

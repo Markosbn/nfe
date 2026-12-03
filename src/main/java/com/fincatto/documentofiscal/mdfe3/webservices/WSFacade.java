@@ -55,6 +55,7 @@ public class WSFacade implements Closeable {
     private volatile WSIncluirCondutor wsIncluirCondutor;
     private volatile WSIncluirDFe wsIncluirDFe;
     private volatile WSPagamentoTransporte wsPagamentoTransporte;
+    private volatile WSConfirmacaoServico wsConfirmacaoServico;
     private volatile WSDistribuicaoMDFe wsDistribuicaoMDFe;
 
 //	private final WSRecepcaoLoteRetorno wsRecepcaoLoteRetorno;
@@ -406,6 +407,32 @@ public class WSFacade implements Closeable {
             this.wsPagamentoTransporte = new WSPagamentoTransporte(this.config, this.httpClient);
         }
         return this.wsPagamentoTransporte.pagamentoAssinado(chaveAcesso, eventoAssinadoXml);
+    }
+
+    /**
+     * Evento 110117: confirmação do serviço de transporte. O autor é o contratante do MDF-e (MOC 3.00b, 6.6);
+     * a configuração deve ter o certificado do contratante.
+     *
+     * @param chaveAcesso chave de acesso do MDF-e
+     * @param nProt número do protocolo de autorização do MDF-e
+     * @param sequencia número sequencial do evento, de 1 a 99
+     * @return retorno do evento
+     * @throws Exception caso não consiga gerar o xml ou problema de conexão com a sefaz
+     */
+    public MDFeRetorno confirmaServicoTransporte(final String chaveAcesso, final String nProt, final int sequencia) throws Exception {
+        return this.wsConfirmacaoServico().confirma(chaveAcesso, nProt, sequencia);
+    }
+
+    /** Envia o evento 110117 já assinado. */
+    public MDFeRetorno confirmaServicoTransporteAssinado(final String chaveAcesso, final String eventoAssinadoXml) throws Exception {
+        return this.wsConfirmacaoServico().confirmaAssinado(chaveAcesso, eventoAssinadoXml);
+    }
+
+    private WSConfirmacaoServico wsConfirmacaoServico() {
+        if (this.wsConfirmacaoServico == null) {
+            this.wsConfirmacaoServico = new WSConfirmacaoServico(this.config, this.httpClient);
+        }
+        return this.wsConfirmacaoServico;
     }
 
     /**
