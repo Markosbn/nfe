@@ -5,9 +5,12 @@ import com.fincatto.documentofiscal.nfe310.classes.nota.assinatura.NFSignature;
 import com.fincatto.documentofiscal.validadores.DFBigDecimalValidador;
 import org.simpleframework.xml.Attribute;
 import org.simpleframework.xml.Element;
+import org.simpleframework.xml.Root;
 
 import java.math.BigDecimal;
 
+/** Retorno do evento (retEventoMDFe) dentro do procEventoMDFe. */
+@Root(name = "retEventoMDFe")
 public class MDFeEventoRetorno extends DFBase {
     private static final long serialVersionUID = 8963520421150918484L;
 

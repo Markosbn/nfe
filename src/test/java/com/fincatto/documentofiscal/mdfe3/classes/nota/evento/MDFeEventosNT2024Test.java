@@ -33,6 +33,13 @@ public class MDFeEventosNT2024Test {
     }
 
     @Test
+    public void retornoDaConsultaSerializaComRaizRetEventoMDFe() throws Exception {
+        final MDFeEventoRetorno retorno = new DFPersister().read(MDFeEventoRetorno.class, RET_EVENTO);
+        Assertions.assertEquals("943260000000001", retorno.getInfoEventoRetorno().getNumeroProtocolo());
+        Assertions.assertTrue(retorno.toString().startsWith("<retEventoMDFe"), retorno.toString());
+    }
+
+    @Test
     public void pagamentoSemAcento_aceito() {
         final MDFeEnviaEventoPagamento pagamento = new MDFeEnviaEventoPagamento();
         pagamento.setDescricaoEvento("Pagamento Operacao MDF-e");
